@@ -2,11 +2,21 @@
 import crypto from 'node:crypto';
 import * as C from '../lib/common.mjs';
 import seo from '../../seo.js';
+import { gestion } from '../lib/gestion.mjs';
 
 const leerJson = async (req, max = 4.5e6) => {
   const t = await req.text();
   if (t.length > max) throw new Error('grande');
   return t ? JSON.parse(t) : {};
+};
+// Datos del sistema de gestión: un solo documento en Blobs; el etag evita pisar cambios hechos desde otro dispositivo al mismo tiempo.
+const dbGestion = {
+  async load() { const r = await C.store().getWithMetadata('gestion', { type: 'json' }); return r ? { data: r.data, etag: r.etag } : { data: null, etag: null }; },
+  async save(d, etag) {
+    const s = C.store();
+    const r = etag ? await s.setJSON('gestion', d, { onlyIfMatch: etag }) : await s.setJSON('gestion', d, { onlyIfNew: true });
+    return r.modified;
+  },
 };
 const FOTO_MAL = 'La foto no es válida (JPG, PNG o WebP, hasta 3 MB)';
 
@@ -35,6 +45,11 @@ export default async (req, context) => {
     }
     if (!(await C.esAdmin(req))) return C.json(401, { error: 'Tenés que ingresar de nuevo' });
 
+    if (url === '/api/g' || url.startsWith('/api/g/')) {
+      const body = m === 'GET' || m === 'DELETE' ? {} : await leerJson(req, 1e6);
+      const r = await gestion({ method: m, path: url, body, db: dbGestion, catalogo: C.productos });
+      return C.json(r.code, r.data);
+    }
     if (url === '/api/logout' && m === 'POST') return C.json(200, { ok: true }); // el token vence solo a las 8 h
     if (url === '/api/password' && m === 'PUT') {
       const { actual, nueva } = await leerJson(req, 2e3);

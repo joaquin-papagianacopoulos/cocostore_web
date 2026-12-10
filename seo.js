@@ -316,6 +316,6 @@ ${items.join('\n')}
 `;
 }
 
-const robots = (base) => `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`;
+const robots = (base) => `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /gestion\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`;
 
 module.exports = { conSlugs, home, producto, coleccion, COLECCIONES, noEncontrado, sitemap, robots, merchantFeed };

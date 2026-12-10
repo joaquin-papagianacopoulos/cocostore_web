@@ -6,6 +6,10 @@ node_modules/
 # Contraseña (hash) del panel: nunca al repositorio
 data/admin.json
 
+# Datos del sistema de gestión (clientes, ventas, gastos): privados
+data/gestion.json
+data/gestion.json.tmp
+
 # Se generan en el build de Netlify (scripts/netlify-prep.js)
 public/uploads/
 netlify/lib/generated.json

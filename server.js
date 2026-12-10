@@ -14,6 +14,7 @@ const UPLOADS = path.join(ROOT, 'uploads');
 const DATA = path.join(ROOT, 'data');
 const F_PROD = path.join(DATA, 'products.json');
 const F_CONF = path.join(DATA, 'config.json');
+const F_GESTION = path.join(DATA, 'gestion.json'); // clientes, ventas, stock, gastos (datos privados: no va al repositorio)
 const F_ADMIN = path.join(DATA, 'admin.json'); // hash de la contraseña (nunca la contraseña en sí)
 
 const CATEGORIAS = ['Descartables', 'Recargables', 'Pods', 'Líquidos', 'Perfumes', 'Otros'];
@@ -74,7 +75,7 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- Utilidades ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
   "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
@@ -112,6 +113,14 @@ function borrarFoto(ruta) {
   fs.rm(f, { force: true }, () => {});
 }
 
+// Base de datos del sistema de gestión en un archivo. `ver` imita el etag de Netlify Blobs para no perder cambios simultáneos.
+let verGestion = 0;
+const dbGestion = {
+  async load() { return { data: leer(F_GESTION, null), etag: verGestion }; },
+  async save(d, etag) { if (etag !== verGestion) return false; verGestion++; fs.writeFileSync(F_GESTION + '.tmp', JSON.stringify(d)); fs.renameSync(F_GESTION + '.tmp', F_GESTION); return true; },
+};
+let gestionMod = null;
+
 async function api(req, res, url) {
   const m = req.method;
   if (url === '/api/products' && m === 'GET') return json(res, 200, seo.conSlugs(leer(F_PROD, [])));
@@ -133,6 +142,12 @@ async function api(req, res, url) {
   }
   if (!esAdmin(req)) return json(res, 401, { error: 'Tenés que ingresar de nuevo' });
 
+  if (url === '/api/g' || url.startsWith('/api/g/')) {
+    gestionMod = gestionMod || await import('./netlify/lib/gestion.mjs');
+    const b = m === 'GET' || m === 'DELETE' ? {} : await body(req, 1e6);
+    const r = await gestionMod.gestion({ method: m, path: url, body: b, db: dbGestion, catalogo: async () => leer(F_PROD, []) });
+    return json(res, r.code, r.data);
+  }
   if (url === '/api/logout' && m === 'POST') { sesiones.delete(tokenDe(req)); return json(res, 200, { ok: true }); }
   if (url === '/api/password' && m === 'PUT') {
     if (claveEnv) return json(res, 400, { error: 'La contraseña la define la variable ADMIN_PASS del servidor.' });
@@ -225,14 +240,14 @@ http.createServer(async (req, res) => {
       return fs.readFile(path.join(PUBLIC, 'index.html'), 'utf8', (err, html) => err ? json(res, 500, { error: 'Error' }) : texto(200, 'text/html; charset=utf-8', seo.home(html, ctx())));
     }
 
-    const rel = url === '/' ? '/index.html' : url === '/admin' ? '/admin.html' : url;
+    const rel = url === '/' ? '/index.html' : url === '/admin' ? '/admin.html' : url === '/gestion' ? '/gestion.html' : url;
     const enUploads = rel.startsWith('/uploads/');
     const base = enUploads ? UPLOADS : PUBLIC;
     const file = path.resolve(base, '.' + (enUploads ? rel.slice(8) : rel));
     if (!file.startsWith(base + path.sep)) { res.writeHead(403, cabeceras()); return res.end(); }
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404, cabeceras()); return res.end('No encontrado'); }
-      const priv = rel === '/admin.html';
+      const priv = rel === '/admin.html' || rel === '/gestion.html';
       res.writeHead(200, cabeceras({ 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': priv ? 'no-store' : 'no-cache',
         ...(priv ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}) }));
       res.end(buf);

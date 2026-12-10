@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e4252b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coco Gestión">
+<title>Coco Gestión</title>
+<link rel="manifest" href="/gestion.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icono-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gestion.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <img src="/img/logo.png" alt="Coco Store">
+  <h1>Coco Gestión</h1>
+  <form id="f-login">
+    <input id="clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn grande" type="submit">Entrar</button>
+    <p id="login-msg" class="msg"></p>
+  </form>
+</section>
+
+<div id="app" class="app" hidden>
+  <nav id="nav" class="nav" aria-label="Secciones"></nav>
+  <main id="vista"></main>
+</div>
+
+<div id="velo" class="velo" hidden><div id="hoja" class="hoja" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="/gestion.js"></script>
+</body>
+</html>
