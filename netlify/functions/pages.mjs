@@ -25,6 +25,12 @@ export default async (req) => {
     const c = await ctx(), p = c.productos.find((x) => x.slug === pm[1]);
     return p ? C.texto(200, 'text/html; charset=utf-8', seo.producto(p, c), cdn) : C.texto(404, 'text/html; charset=utf-8', seo.noEncontrado(), { 'Cache-Control': 'no-cache' });
   }
+  if (/^\/guias\/?$/.test(url)) return C.texto(200, 'text/html; charset=utf-8', seo.guias(await ctx()), cdn);
+  const gm = /^\/guias\/([a-z0-9-]+)\/?$/.exec(url);
+  if (gm) {
+    const html = seo.guia(gm[1], await ctx());
+    return html ? C.texto(200, 'text/html; charset=utf-8', html, cdn) : C.texto(404, 'text/html; charset=utf-8', seo.noEncontrado(), { 'Cache-Control': 'no-cache' });
+  }
   const cm = /^\/([a-z0-9-]+)\/?$/.exec(url);
   if (cm && seo.COLECCIONES.some((x) => x.slug === cm[1])) {
     const html = seo.coleccion(cm[1], await ctx());
@@ -35,5 +41,6 @@ export default async (req) => {
 };
 
 // Las rutas de colecciones tienen que coincidir con COLECCIONES en seo.js (Netlify necesita la lista escrita acá)
-export const config = { path: ['/', '/p/*', '/sitemap.xml', '/robots.txt', '/google-merchant.xml',
-  '/vapes-descartables', '/pods-descartables', '/elfbar', '/ignite', '/dinner-lady', '/the-black-sheep', '/perfumes', '/perfumes-arabes'] };
+export const config = { path: ['/', '/p/*', '/guias', '/guias/*', '/sitemap.xml', '/robots.txt', '/google-merchant.xml',
+  '/vapes-descartables', '/pods-descartables', '/vapes-envio-en-el-dia', '/elfbar', '/elfbar-ice-king-40k', '/elfbar-ebcreate-40k', '/ignite', '/dinner-lady', '/the-black-sheep',
+  '/perfumes', '/perfumes-para-regalar', '/perfumes-arabes', '/perfumes-de-disenador', '/perfumes-hombre', '/perfumes-mujer', '/perfumes-economicos', '/lattafa', '/rasasi'] };

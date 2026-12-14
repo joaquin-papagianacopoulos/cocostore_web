@@ -5,7 +5,6 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 
 LISTA = {
-    'million-gold': 'million-gold-elixir-rabanne.jpg',
     'hawas': 'hawas-for-him-rasasi.jpg',
     'hawas-ice': 'hawas-ice-rasasi.jpg',
     'la-vie-est-belle': 'la-vie-est-belle-lancome.jpg',
@@ -31,6 +30,6 @@ for out, src in LISTA.items():
     alfa = Image.fromarray((obj * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.1))
     r = im.convert('RGBA'); r.putalpha(alfa)
     r = r.crop(r.getbbox())
-    r.thumbnail((640, 640), Image.LANCZOS)
-    r.save(f'public/img/navidad/{out}.png', optimize=True)
+    r.thumbnail((520, 520), Image.LANCZOS)
+    r.save(f'public/img/navidad/{out}.webp', 'WEBP', quality=84, method=6)
     print(out, r.size)

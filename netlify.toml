@@ -17,6 +17,25 @@
   status = 301
   force = true
 
+# www y http -> dominio principal en un solo salto (evita cadenas de redirecciones)
+[[redirects]]
+  from = "http://www.cocostoreba.com/*"
+  to = "https://cocostoreba.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.cocostoreba.com/*"
+  to = "https://cocostoreba.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://cocostoreba.com/*"
+  to = "https://cocostoreba.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/admin"
   to = "/admin.html"
@@ -53,3 +72,9 @@
   for = "/uploads/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache largo para las imágenes del sitio (logo, banner, íconos): mejora la velocidad en celular
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

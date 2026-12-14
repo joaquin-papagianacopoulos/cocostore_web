@@ -231,6 +231,9 @@ http.createServer(async (req, res) => {
       const c = ctx(), p = c.productos.find((x) => x.slug === pm[1]);
       return p ? texto(200, 'text/html; charset=utf-8', seo.producto(p, c)) : texto(404, 'text/html; charset=utf-8', seo.noEncontrado());
     }
+    if (/^\/guias\/?$/.test(url)) return texto(200, 'text/html; charset=utf-8', seo.guias(ctx()));
+    const gm = /^\/guias\/([a-z0-9-]+)\/?$/.exec(url);
+    if (gm) { const html = seo.guia(gm[1], ctx()); return html ? texto(200, 'text/html; charset=utf-8', html) : texto(404, 'text/html; charset=utf-8', seo.noEncontrado()); }
     const cm = /^\/([a-z0-9-]+)\/?$/.exec(url);
     if (cm && seo.COLECCIONES.some((c) => c.slug === cm[1])) {
       const html = seo.coleccion(cm[1], ctx());

@@ -54,3 +54,59 @@
   .col-texto p { font-size: 14px; }
   .migas { font-size: 12.5px; padding-top: 12px; }
 }
+
+/* Detalle de producto: texto propio + ficha técnica */
+.detalle { padding-block: 0 36px; max-width: 52em; }
+.detalle h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+.detalle p { font-weight: 500; margin-bottom: 10px; }
+.datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0 8px; }
+.datos div { border: var(--borde); border-radius: 12px; padding: 10px 14px; background: var(--papel); min-width: 0; }
+.datos dt { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+.datos dd { margin: 2px 0 0; font-weight: 800; overflow-wrap: anywhere; }
+.ficha-info .btn svg { width: 20px; height: 20px; }
+.prod .foto { display: grid; }
+.prod .btn { gap: 6px; }
+.prod .btn svg { width: 16px; height: 16px; flex: none; }
+.col-cab .btn svg { width: 20px; height: 20px; }
+
+/* Barra de compra fija (solo celular) */
+.pedir-fijo { display: none; }
+@media (max-width: 799px) {
+  .tiene-fijo { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .pedir-fijo { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--blanco); border-top: var(--borde); padding: 10px max(var(--gutter), env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)); }
+  .pedir-fijo div { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+  .pedir-fijo b { font-size: 20px; font-weight: 900; color: var(--rojo); }
+  .pedir-fijo div span { font-size: 11.5px; font-weight: 600; color: #555; }
+  .pedir-fijo .btn { flex: none; height: 48px; padding: 0 22px; }
+  .pedir-fijo .btn svg { width: 20px; height: 20px; }
+  .datos div { padding: 8px 12px; }
+  .datos dd { font-size: 14px; }
+}
+@media (min-width: 800px) { .datos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Guías */
+.guias-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 0 56px; }
+.guia-card { display: flex; flex-direction: column; gap: 6px; border: var(--borde); border-radius: var(--radio); padding: 18px 20px; text-decoration: none; background: var(--blanco); transition: translate .15s, box-shadow .15s; }
+.guia-card b { font-size: 19px; font-weight: 900; letter-spacing: -.015em; line-height: 1.2; }
+.guia-card span { font-weight: 500; font-size: 15px; color: #333; }
+.guia-card i { font-style: normal; font-weight: 800; color: var(--rojo); margin-top: auto; padding-top: 6px; }
+@media (hover: hover) { .guia-card:hover { translate: -3px -3px; box-shadow: 6px 6px 0 var(--rojo); } }
+@media (min-width: 700px) { .guias-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1000px) { .guias-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.articulo { max-width: 46em; padding-block: 18px 56px; }
+.articulo h1 { font-size: clamp(28px, 4.2vw, 48px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.articulo .fecha { font-size: 13.5px; font-weight: 600; color: #555; margin-top: 10px; }
+.articulo .resumen { font-size: clamp(17px, 1.7vw, 20px); font-weight: 700; margin-top: 16px; }
+.articulo h2 { font-size: clamp(21px, 2.4vw, 28px); font-weight: 900; letter-spacing: -.02em; margin: 30px 0 8px; line-height: 1.15; }
+.articulo p { font-weight: 500; margin-top: 10px; font-size: 17px; }
+.art-cta { margin-top: 34px; border: var(--borde); border-radius: var(--radio); padding: 18px 20px; background: var(--papel); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.art-cta b { font-size: 19px; font-weight: 900; }
+.art-cta .btn svg { width: 20px; height: 20px; }
+@media (max-width: 599px) {
+  .articulo { padding-block: 10px 40px; }
+  .articulo p { font-size: 16px; }
+  .art-cta .btn { width: 100%; }
+  .guia-card b { font-size: 18px; }
+}
+.col-texto h3 { font-size: 18px; font-weight: 800; margin: 16px 0 4px; }
