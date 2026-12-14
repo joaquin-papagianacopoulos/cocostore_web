@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/producto.css">
+<link rel="stylesheet" href="/navidad.css">
 </head>
 <body>
 
@@ -55,7 +56,50 @@
   <div class="hero" id="banner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
     <div class="slides">
 
-      <div class="slide s-hoy on" data-t="8000">
+      <!-- Navidad: cuenta regresiva + perfumes girando (navidad.js; fotos recortadas en /img/navidad) -->
+      <div class="slide s-navidad" data-t="10000">
+        <div class="nv-nieve" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-txt">
+            <small class="sello nv-sello">Navidad 2026 · Regalá perfume</small>
+            <h2 class="hero-t">Este 25, regalá <span>una fragancia que se recuerda.</span></h2>
+            <p>Árabes, de diseñador y de nicho, 100% originales. Elegí el regalo y te lo llevamos en el día en CABA y GBA.</p>
+            <div class="nv-reloj" id="nv-reloj" role="timer" aria-label="Cuenta regresiva para Navidad">
+              <small id="nv-reloj-t">Faltan para Navidad</small>
+              <div class="nv-cajas">
+                <div><b id="nv-d">00</b><span>días</span></div>
+                <div><b id="nv-h">00</b><span>horas</span></div>
+                <div><b id="nv-m">00</b><span>min</span></div>
+                <div><b id="nv-s">00</b><span>seg</span></div>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="btn" href="#productos" data-filtro="Perfumes">Ver perfumes</a>
+              <a class="btn blanco" data-wa href="#" target="_blank" rel="noopener"><span class="largo">Pedir por WhatsApp</span><span class="corto">WhatsApp</span></a>
+            </div>
+          </div>
+          <div class="nv-escena" id="nv-escena" role="group" aria-label="Perfumes para regalar en Navidad">
+            <div class="nv-aro" aria-hidden="true"></div>
+            <div class="nv-giro" id="nv-giro">
+              <img data-nombre="Lattafa Badee al oud Sublime" data-marca="Lattafa" data-corto="Bade'e Al Oud Sublime" src="/img/navidad/badee-sublime.png" alt="Perfume Lattafa Bade'e Al Oud Sublime" width="387" height="640">
+              <img data-nombre="Stronger With You Intensely by Giorgio Armani" data-marca="Giorgio Armani" data-corto="Stronger With You Intensely" src="/img/navidad/stronger.png" alt="Perfume Giorgio Armani Stronger With You Intensely" width="640" height="540">
+              <img data-nombre="La vie est belle" data-marca="Lancôme" data-corto="La Vie Est Belle" src="/img/navidad/la-vie-est-belle.png" alt="Perfume Lancôme La Vie Est Belle" width="464" height="640">
+              <img data-nombre="Qaed al fursan negro by Lattafa" data-marca="Lattafa" data-corto="Qaed Al Fursan" src="/img/navidad/qaed-negro.png" alt="Perfume Lattafa Qaed Al Fursan" width="460" height="640">
+              <img data-nombre="Hawas Ice" data-marca="Rasasi" data-corto="Hawas Ice" src="/img/navidad/hawas-ice.png" alt="Perfume Rasasi Hawas Ice" width="640" height="588">
+              <img data-nombre="JEAN PAUL GAULTIER SCANDAL EDT 100ml + Mini decant Scandal 20ml 🎁" data-marca="Jean Paul Gaultier" data-corto="Scandal + mini decant" src="/img/navidad/scandal.png" alt="Perfume Jean Paul Gaultier Scandal" width="512" height="640">
+              <img data-nombre="Yara Elixir" data-marca="Lattafa" data-corto="Yara Elixir" src="/img/navidad/yara.png" alt="Perfume Lattafa Yara Elixir" width="287" height="640">
+              <img data-nombre="Hawas for him" data-marca="Rasasi" data-corto="Hawas for Him" src="/img/navidad/hawas.png" alt="Perfume Rasasi Hawas for Him" width="640" height="595">
+            </div>
+            <a class="nv-ficha" id="nv-ficha" href="#productos" data-filtro="Perfumes">
+              <span id="nv-marca">Lattafa</span>
+              <b id="nv-nombre">Bade'e Al Oud Sublime</b>
+              <i id="nv-precio"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide s-hoy" data-t="8000">
         <div class="wrap">
           <div class="hero-txt">
             <h1 class="hero-t"><small class="sello">Vapes en Buenos Aires · Envío en el día</small> Pedilo ahora. <span>Lo tenés hoy.</span></h1>
@@ -300,5 +344,6 @@
 </a>
 
 <script src="/app.js"></script>
+<script src="/navidad.js"></script>
 </body>
 </html>
